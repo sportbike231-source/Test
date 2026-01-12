@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <title>Sender Camera</title>
+</head>
+<body>
+    <h2>Telefon – Transmite camera</h2>
+    <p>ID-ul tău:</p>
+    <h3 id="peerId">Se generează...</h3>
+
+    <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+    <script>
+        const peer = new Peer();
+
+        peer.on('open', id => {
+            document.getElementById('peerId').innerText = id;
+            alert("Trimite acest ID pe calculator!");
+        });
+
+        navigator.mediaDevices.getUserMedia({ video: true, audio: false })
+            .then(stream => {
+                peer.on('call', call => {
+                    call.answer(stream); // trimite camera
+                });
+            })
+            .catch(err => {
+                alert("Acces la cameră refuzat!");
+            });
+    </script>
+</body>
+</html>
